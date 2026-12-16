@@ -112,7 +112,6 @@
     <section
       class="hero-section"
       id="hero"
-      data-cursor-text="Click to burst 3D ROI"
     >
       <!-- Looping 3D Funny Comedy Marketing Analytics Background Video -->
       <div class="hero-media">
@@ -129,9 +128,6 @@
         </video>
         <div class="hero-vignette" aria-hidden="true"></div>
       </div>
-
-      <!-- Interactive Three.js 3D Golden Numbers & Bar Charts Foreground Layer -->
-      <canvas id="hero-3d-canvas" class="hero-3d-canvas" aria-hidden="true"></canvas>
 
       <!-- Bottom-Left Anchored Huge Optical Typography -->
       <div class="hero-content container-wide">
@@ -166,34 +162,7 @@
           </div>
         </div>
       </div>
-
-      <!-- Huge-style subtle keyboard / click hint -->
-      <div class="hero-interaction-hint" aria-hidden="true">
-        <span>Click anywhere to fire 3D gold coins &bull; Drag to spin</span>
-      </div>
     </section>
-
-    <!-- =========================================================
-         3. DOCKED SHOWREEL PiP WIDGET (HUGE INC SIGNATURE!)
-         ========================================================= -->
-    <aside class="showreel-pip" id="showreel-pip" aria-label="3D Comedy Analytics Showreel">
-      <div class="showreel-pip__frame">
-        <video
-          class="showreel-pip__video"
-          autoplay
-          muted
-          loop
-          playsinline
-          poster="assets/hero-poster.jpg"
-        >
-          <source src="assets/Numbursmatter%203D%20Animation.mp4" type="video/mp4" />
-        </video>
-        <button id="open-reel-btn" class="showreel-pip__btn" type="button">
-          <span class="play-dot" aria-hidden="true">&#9654;</span>
-          <span>Play 3D reel</span>
-        </button>
-      </div>
-    </aside>
 
     <!-- =========================================================
          4. ROTATING EDITORIAL STATEMENT (HUGE INC SIGNATURE!)
@@ -804,33 +773,10 @@
     </div>
   </footer>
 
-  <!-- Fullscreen 3D Comedy Reel Lightbox Modal -->
-  <div id="reel-modal" class="reel-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Numbursmatter 3D Comedy Showreel">
-    <div class="reel-modal__backdrop" data-close-reel></div>
-    <div class="reel-modal__dialog">
-      <button type="button" class="reel-modal__close" id="close-reel-btn" aria-label="Close showreel">&times;</button>
-      <video id="reel-modal-video" class="reel-modal__video" controls playsinline loop poster="assets/hero-poster.jpg">
-        <source src="assets/Numbursmatter%203D%20Animation.mp4" type="video/mp4" />
-      </video>
-      <div class="reel-modal__bar">
-        <span>Numbursmatter — 3D Comedy Analytics Reel</span>
-        <a
-          href="https://wa.me/919443822553?text=Hi%20Numbursmatter!%20Loved%20your%203D%20reel.%20Let%27s%20book%20a%20Google%20Meet!"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="reel-modal__wa"
-        >
-          Message on WhatsApp &rarr;
-        </a>
-      </div>
-    </div>
-  </div>
-
   <!-- Toast Notification for Copy-to-Clipboard -->
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <!-- Three.js Interactive 3D Foreground + Main Site Choreography -->
-  <script type="module" src="js/hero3d.js"></script>
+  <!-- Main Site Choreography -->
   <script src="js/main.js" defer></script>
 </body>
 </html>
