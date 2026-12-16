@@ -5,6 +5,52 @@
     window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* -----------------------------------------------------------------------
+     0. Continuous Non-Stop Hero Background Video Watchdog
+     ----------------------------------------------------------------------- */
+  const heroVideo = document.getElementById("hero-bg-video");
+  if (heroVideo) {
+    heroVideo.muted = true;
+    heroVideo.defaultMuted = true;
+    heroVideo.loop = true;
+    heroVideo.playsInline = true;
+
+    const ensureHeroPlaying = () => {
+      if (document.hidden) return;
+      heroVideo.muted = true;
+      heroVideo.loop = true;
+      if (heroVideo.ended) {
+        heroVideo.currentTime = 0;
+      }
+      if (heroVideo.paused) {
+        const playPromise = heroVideo.play();
+        if (playPromise && typeof playPromise.catch === "function") {
+          playPromise.catch(() => {});
+        }
+      }
+    };
+
+    ensureHeroPlaying();
+    heroVideo.addEventListener("loadedmetadata", ensureHeroPlaying);
+    heroVideo.addEventListener("canplay", ensureHeroPlaying);
+    heroVideo.addEventListener("ended", () => {
+      heroVideo.currentTime = 0;
+      ensureHeroPlaying();
+    });
+    heroVideo.addEventListener("pause", () => {
+      if (!document.hidden) {
+        setTimeout(ensureHeroPlaying, 60);
+      }
+    });
+    heroVideo.addEventListener("stalled", ensureHeroPlaying);
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) ensureHeroPlaying();
+    });
+    ["pointerdown", "touchstart", "scroll"].forEach((evt) => {
+      window.addEventListener(evt, ensureHeroPlaying, { passive: true, once: true });
+    });
+  }
+
+  /* -----------------------------------------------------------------------
      1. Sticky Header Scroll State + Mobile Drawer
      ----------------------------------------------------------------------- */
   const header = document.getElementById("site-header");
